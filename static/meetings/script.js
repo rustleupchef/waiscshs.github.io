@@ -58,14 +58,11 @@ function schedule() {
             const activeText = isActiveMeeting && inTimePeriod ? "We have a meeting today!!!<br><br>" : ""; 
 
             const textBox = document.querySelector(".content div");
-            textBox.innerHTML = isActivePeriod 
-            ? `<h1>Meeting Schedule</h1>` +
-                activeText + 
+            textBox.innerHTML += isActivePeriod 
+            ? activeText + 
                 `Our next meeting is on ${nextMeetingDate.toLocaleDateString()}<br>` +
-                `<br>${daysUntilMeeting} day(s) till the next meeting<br>` + 
-                `<br>We meet in room A125 from 3:30 - 4:30` 
-            : `<h1>Meeting Schedule</h1>` +
-                `Our team has classified this period as an inactive CSHS period.<br>` +
+                `<br>${daysUntilMeeting} day(s) till the next meeting`
+            : `Our team has classified this period as an inactive CSHS period.<br>` +
                 `<br>Check the website later today or tomorrow for updates.`;
             const loading = document.querySelector(".loading");
             loading.style.animation = "fadeOut 2s ease-out";
